@@ -1,0 +1,592 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AMAXIS — Moda urbana premium. Descubre una nueva forma de vestir con piezas exclusivas, diseño minimalista y actitud.">
+  <title>AMAXIS| Moda Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- =========================
+       HEADER / NAVEGACIÓN
+       Cambia el logo en: assets/images/logo.png
+  ========================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <button class="nav-close" id="nav-close" aria-label="Cerrar menú">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="#inicio" data-nav="inicio">INICIO</a></li>
+          <li><a class="nav-link" href="#drops" data-nav="drops">DROPS</a></li>
+          <li><a class="nav-link" href="#catalogo" data-nav="catalogo">CATÁLOGO</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-search" aria-label="Abrir búsqueda" aria-expanded="false" aria-controls="search-panel">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-account" aria-label="Cuenta">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-favorites" aria-label="Favoritos" aria-expanded="false" aria-controls="favorites-panel">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7.5-4.35-10.2-8.7C.33 9.96 1.08 7.2 3.12 5.28 4.56 3.9 6.48 3.3 8.4 3.6c1.44.24 2.76.96 3.6 2.04.84-1.08 2.16-1.8 3.6-2.04 1.92-.3 3.84.3 5.28 1.68 2.04 1.92 2.79 4.68 1.32 7.02C19.5 16.65 12 21 12 21z"/></svg>
+          <span class="badge" id="fav-count">0</span>
+        </button>
+        <button class="icon-btn" id="btn-cart" aria-label="Abrir carrito" aria-expanded="false" aria-controls="cart-panel">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8z"/></svg>
+          <span class="badge" id="cart-count">0</span>
+        </button>
+        <button class="icon-btn hamburger" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- =========================
+       BÚSQUEDA (overlay)
+  ========================== -->
+  <div class="search-panel" id="search-panel" aria-hidden="true">
+    <div class="search-panel-inner">
+      <div class="search-top">
+        <p class="search-label">BUSCAR</p>
+        <button class="icon-btn" id="btn-search-close" aria-label="Cerrar búsqueda">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <form class="search-form" id="search-form" role="search" onsubmit="return false;">
+        <svg class="search-form-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="search-input" class="search-input" placeholder="Buscar por nombre, drop o categoría..." autocomplete="off" aria-label="Buscar productos">
+        <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Limpiar búsqueda">LIMPIAR</button>
+        <kbd class="search-kbd" id="search-kbd">ESC</kbd>
+      </form>
+      <p class="search-hint">Prueba con "Anima", "Ascend", "Crown Hoodie", "shorts"...</p>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- =========================
+       CARRITO (panel lateral)
+  ========================== -->
+  <aside class="cart-panel" id="cart-panel" aria-hidden="true" aria-label="Carrito de compra">
+    <div class="panel-head">
+      <h2 class="panel-title">TU CESTA <span class="panel-count" id="cart-panel-count">(0)</span></h2>
+      <button class="icon-btn" id="btn-cart-close" aria-label="Cerrar carrito">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <!-- Items del carrito renderizados por JS -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-shipping" id="cart-shipping">
+        <p class="cart-shipping-msg" id="cart-shipping-msg">Envío gratuito a partir de 120 €</p>
+        <div class="cart-shipping-bar"><span class="cart-shipping-fill" id="cart-shipping-fill"></span></div>
+      </div>
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <span class="cart-total" id="cart-total">0,00 €</span>
+      </div>
+      <p class="cart-note">Impuestos incluidos. Gastos de envío calculados en el checkout.</p>
+      <button class="btn-primary btn-full" id="btn-checkout">FINALIZAR COMPRA</button>
+      <button class="btn-ghost-link" id="btn-continue-shopping">Seguir comprando</button>
+      <p class="cart-disclaimer">* Demo frontend. Pagos reales preparados para integración con Stripe (sin transacciones simuladas).</p>
+    </div>
+  </aside>
+
+  <!-- =========================
+       FAVORITOS (panel lateral)
+  ========================== -->
+  <aside class="cart-panel favorites-panel" id="favorites-panel" aria-hidden="true" aria-label="Favoritos">
+    <div class="panel-head">
+      <h2 class="panel-title">FAVORITOS <span class="panel-count" id="fav-panel-count">(0)</span></h2>
+      <button class="icon-btn" id="btn-fav-close" aria-label="Cerrar favoritos">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="cart-items" id="fav-items">
+      <!-- Favoritos renderizados por JS -->
+    </div>
+    <div class="cart-footer fav-footer">
+      <p class="cart-note">Guarda tus piezas favoritas y vuelve cuando quieras.</p>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <!-- =========================
+       HERO / VÍDEO DE FONDO
+  ========================== -->
+  <main id="inicio">
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="metadata"
+               poster="assets/images/amaxis-portada-poster.webp">
+          <source src="assets/videos/amaxis-portada.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-cta reveal">
+          <a class="btn-primary" href="#drops" id="hero-cta-btn">
+            <span>VER DROPS</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-socials">
+          <a href="https://www.instagram.com/alexisyj?evlk=aWwwYmo1aXQ3MGdq&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hero-social">IG</a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="hero-social">TK</a>
+        </div>
+        <a class="scroll-indicator" href="#catalogo" aria-label="Desplazarse hacia abajo">
+          <span class="scroll-text">SCROLL</span>
+          <span class="scroll-line"><span class="scroll-line-fill"></span></span>
+        </a>
+        <div class="hero-index">01 / 05</div>
+      </div>
+    </section>
+
+    <!-- =========================
+         BARRA DE VALOR / MARQUEE
+    ========================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>ENVÍO GRATUITO +120€</span>
+        <span class="marquee-dot"></span>
+        <span>DEVOLUCIONES 30 DÍAS</span>
+        <span class="marquee-dot"></span>
+        <span>PAGO SEGURO</span>
+        <span class="marquee-dot"></span>
+        <span>AMAXIS / NUEVOS DROPS</span>
+        <span class="marquee-dot"></span>
+        <span>ENVÍO GRATUITO +120€</span>
+        <span class="marquee-dot"></span>
+        <span>DEVOLUCIONES 30 DÍAS</span>
+        <span class="marquee-dot"></span>
+        <span>PAGO SEGURO</span>
+        <span class="marquee-dot"></span>
+        <span>AMAXIS / NUEVOS DROPS</span>
+        <span class="marquee-dot"></span>
+        <span>ENVÍO GRATUITO +120€</span>
+        <span class="marquee-dot"></span>
+        <span>DEVOLUCIONES 30 DÍAS</span>
+        <span class="marquee-dot"></span>
+        <span>PAGO SEGURO</span>
+        <span class="marquee-dot"></span>
+        <span>AMAXIS / NUEVOS DROPS</span>
+        <span class="marquee-dot"></span>
+      </div>
+    </div>
+    <!-- =========================
+      DROPS AMAXIS (secciones por drop)
+    ========================== -->
+    <section class="section-drops" id="drops">
+      <div class="drop-intro container">
+        <div class="section-head section-head--row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>COLECCIONES</span></p>
+            <h2 class="section-title">AMAXIS <span class="title-outline">DROPS</span></h2>
+            <p class="section-lead">Explora cada colección a pantalla completa. Abre una prenda para ver todas sus imágenes, elegir color y talla, y comprarla.</p>
+          </div>
+          <div class="section-head-aside">
+            <p class="section-index">02 / DROPS</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="drop-block drop-block--anima" id="drop-anima">
+        <div class="drop-block-inner">
+          <div class="drop-block-head">
+            <div>
+              <p class="drop-kicker">DROP 01</p>
+              <h3 class="drop-title">ANIMA</h3>
+              <p class="drop-desc">Camisetas y shorts con identidad gráfica. Variantes en blanco y negro.</p>
+            </div>
+            <button class="btn-outline drop-view-btn" data-view-drop="Drop Anima"><span>VER DROP EN CATÁLOGO</span></button>
+          </div>
+          <div class="product-grid drop-grid" id="grid-drop-anima" tabindex="0" aria-label="Prendas del Drop Anima; desliza para ver más"></div>
+        </div>
+      </section>
+
+      <section class="drop-block drop-block--ascend" id="drop-ascend">
+        <div class="drop-block-inner">
+          <div class="drop-block-head">
+            <div>
+              <p class="drop-kicker">DROP 02</p>
+              <h3 class="drop-title">ASCEND</h3>
+              <p class="drop-desc">Essentials y piezas statement del universo AMAXIS.</p>
+            </div>
+            <button class="btn-outline drop-view-btn" data-view-drop="Drop 02 · Ascend"><span>VER DROP EN CATÁLOGO</span></button>
+          </div>
+          <div class="product-grid drop-grid" id="grid-drop-ascend" tabindex="0" aria-label="Prendas del Drop Ascend; desliza para ver más"></div>
+        </div>
+      </section>
+
+      <section class="drop-block drop-block--monarch" id="drop-monarch">
+        <div class="drop-block-inner">
+          <div class="drop-block-head">
+            <div>
+              <p class="drop-kicker">DROP 03</p>
+              <h3 class="drop-title">MONARCH</h3>
+              <p class="drop-desc">Outerwear, denim, accesorios y sneakers. La evolución más fuerte de AMAXIS.</p>
+            </div>
+            <button class="btn-outline drop-view-btn" data-view-drop="Drop 03 · Monarch"><span>VER DROP EN CATÁLOGO</span></button>
+          </div>
+          <div class="product-grid drop-grid" id="grid-drop-monarch" tabindex="0" aria-label="Prendas del Drop Monarch; desliza para ver más"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- =========================
+         CATÁLOGO COMPLETO (filtros + búsqueda integrada)
+         Fuente única: js/products.js
+    ========================== -->
+    <section class="section section-catalog" id="catalogo">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>COLECCIÓN COMPLETA</span></p>
+            <h2 class="section-title">SHOP THE <span class="title-outline">CATALOG</span></h2>
+            <p class="section-lead">Explora todas las prendas de AMAXIS. Busca por nombre, filtra por drop, categoría, talla, color o precio.</p>
+          </div>
+          <div class="section-head-aside">
+            <p class="section-index">02 / CATÁLOGO</p>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="catalog-filters" aria-label="Filtros de catálogo">
+            <div class="catalog-filters-head">
+              <h3 class="catalog-filters-title">FILTRAR</h3>
+              <button class="filter-reset-btn" id="clear-filters-btn" type="button">Limpiar</button>
+            </div>
+
+            <div class="filter-block">
+              <label class="filter-label" for="catalog-search">BUSCAR</label>
+              <div class="catalog-search-wrap">
+                <input type="search" id="catalog-search" class="filter-input" placeholder="Nombre, categoría..." autocomplete="off">
+                <button type="button" class="catalog-search-clear" id="catalog-search-clear" aria-label="Limpiar búsqueda">&times;</button>
+              </div>
+            </div>
+
+            <div class="filter-block">
+              <label class="filter-label" for="filter-drop">DROP</label>
+              <select class="filter-select" id="filter-drop">
+                <option value="all">Todos los drops</option>
+                <option value="Drop Anima">Drop Anima</option>
+                <option value="Drop 02 · Ascend">Drop 02 · Ascend</option>
+                <option value="Drop 03 · Monarch">Drop 03 · Monarch</option>
+              </select>
+            </div>
+
+            <div class="filter-block">
+              <p class="filter-label">CATEGORÍA</p>
+              <div class="category-pills" id="category-pills">
+                <!-- Se generan desde js/products.js (CATALOG_CATEGORIES) -->
+              </div>
+            </div>
+
+            <div class="filter-block">
+              <label class="filter-label" for="filter-size">TALLA</label>
+              <select class="filter-select" id="filter-size">
+                <option value="all">Todas las tallas</option>
+              </select>
+            </div>
+
+            <div class="filter-block">
+              <label class="filter-label" for="filter-color">COLOR</label>
+              <select class="filter-select" id="filter-color">
+                <option value="all">Todos los colores</option>
+              </select>
+            </div>
+
+            <div class="filter-block">
+              <p class="filter-label">PRECIO</p>
+              <div class="price-range">
+                <input type="number" id="price-min" class="filter-input" placeholder="Mín" min="0" inputmode="numeric">
+                <span class="price-range-sep">—</span>
+                <input type="number" id="price-max" class="filter-input" placeholder="Máx" min="0" inputmode="numeric">
+              </div>
+            </div>
+
+            <div class="filter-block">
+              <label class="filter-check">
+                <input type="checkbox" id="filter-stock">
+                <span class="filter-check-ui"></span>
+                <span class="filter-check-label">Solo disponibles</span>
+              </label>
+            </div>
+          </aside>
+
+          <div class="catalog-main">
+            <div class="catalog-toolbar">
+              <p class="catalog-results-count" id="catalog-results-count">0 productos</p>
+              <div class="sort-wrap">
+                <label class="sort-label" for="catalog-sort">ORDENAR</label>
+                <select class="sort-select" id="catalog-sort">
+                  <option value="newest">Novedades</option>
+                  <option value="price-asc">Precio: menor a mayor</option>
+                  <option value="price-desc">Precio: mayor a menor</option>
+                  <option value="featured">Destacados</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="product-grid catalog-grid" id="catalog-grid">
+              <!-- Catálogo renderizado por JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         BANNER EDITORIAL
+    ========================== -->
+    <section class="editorial" id="editorial">
+      <div class="editorial-content">
+        <p class="eyebrow reveal"><span class="eyebrow-line"></span><span>THE BRAND</span></p>
+        <h2 class="editorial-title reveal">
+          <span class="editorial-title-line">NOT JUST</span>
+          <span class="editorial-title-line">CLOTHING.</span>
+          <span class="editorial-title-line editorial-title-line--accent">IT’S AN ATTITUDE.</span>
+        </h2>
+        <p class="editorial-text reveal">Creamos piezas para quienes no siguen tendencias: las definen. Cada prenda está pensada para acompañarte con carácter, precisión y autenticidad.</p>
+        <a class="btn-primary reveal" href="#about">
+          <span>CONOCER LA MARCA</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================
+         BEST SELLERS
+    ========================== -->
+    <section class="section section-products section-products--alt" id="best-sellers">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>LOS MÁS DESEADOS</span></p>
+            <h2 class="section-title">BEST <span class="title-outline">SELLERS</span></h2>
+            <p class="section-lead">Las piezas favoritas de nuestra comunidad.</p>
+          </div>
+          <div class="section-head-aside">
+            <p class="section-index">04 / BEST SELLERS</p>
+          </div>
+        </div>
+
+        <div class="product-grid product-grid--four" id="bestseller-grid">
+          <!-- Best sellers generados por js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         ABOUT / MANIFIESTO DE MARCA
+    ========================== -->
+    <section class="section about" id="about">
+      <div class="container about-inner">
+        <div class="about-content">
+          <p class="eyebrow reveal"><span class="eyebrow-line"></span><span>MANIFIESTO</span></p>
+          <h2 class="section-title reveal">MADE FOR <br><span class="title-outline">THE BOLD.</span></h2>
+          <p class="about-text reveal">AMAXIS nace de la convicción de que la ropa es más que tela: es una declaración. Diseñamos prendas con identidad, actitud y enfoque premium para quienes marcan su propio camino.</p>
+          <p class="about-text reveal">Sin ruido. Sin excesos. Solo piezas que elevan tu presencia.</p>
+          <div class="about-stats reveal">
+            <div class="stat">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Diseño propio</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">48H</span>
+              <span class="stat-label">Envío express</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">30D</span>
+              <span class="stat-label">Devolución fácil</span>
+            </div>
+          </div>
+          <a class="btn-outline reveal" href="#catalogo">
+            <span>VER COLECCIÓN</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         NEWSLETTER
+    ========================== -->
+    <section class="section newsletter" id="newsletter">
+      <div class="container newsletter-inner">
+        <div class="newsletter-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>JOIN THE MOVEMENT</span></p>
+          <h2 class="section-title">ÚNETE A <span class="title-outline">AMAXIS.</span></h2>
+          <p class="section-lead">Acceso anticipado a drops, ofertas exclusivas y contenido editorial. Sin spam.</p>
+        </div>
+        <div class="newsletter-form-wrap">
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <label class="sr-only" for="newsletter-email">Correo electrónico</label>
+            <input type="email" id="newsletter-email" class="newsletter-input" placeholder="Tu correo electrónico" autocomplete="email">
+            <button type="submit" class="btn-primary newsletter-btn">
+              <span>SUSCRIBIRME</span>
+            </button>
+          </form>
+          <p class="newsletter-note" id="newsletter-note">* Formulario visual. La integración real de envío queda pendiente de conectar.</p>
+          <p class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         INSTAGRAM / FOLLOW OUR JOURNEY
+         MUY IMPORTANTE: el enlace de Instagram apunta al perfil solicitado
+    ========================== -->
+    <section class="section instagram-section" id="instagram">
+      <div class="container instagram-inner">
+        <div class="instagram-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>SOCIAL</span></p>
+          <h2 class="section-title">FOLLOW OUR <span class="title-outline">JOURNEY.</span></h2>
+          <p class="section-lead">Detrás de cada drop hay una actitud. Síguenos en Instagram para ver novedades, looks y el universo AMAXIS en tiempo real.</p>
+          <a class="btn-primary instagram-btn" href="https://www.instagram.com/alexisyj?evlk=aWwwYmo1aXQ3MGdq&utm_source=qr" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>FOLLOW ON INSTAGRAM</span>
+          </a>
+          <p class="instagram-handle">@alexisyj</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- =========================
+       FOOTER
+  ========================== -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="#inicio" aria-label="AMAXIS inicio">
+            <img src="assets/images/logo.png" alt="AMAXIS" class="brand-logo">
+            <span class="brand-wordmark">AMAXIS</span>
+          </a>
+          <p class="footer-tagline">AMAXIS. Moda urbana premium.<br>Diseñada para quienes marcan la diferencia.</p>
+          <div class="footer-socials">
+            <a class="social-link" href="https://www.instagram.com/alexisyj?evlk=aWwwYmo1aXQ3MGdq&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+              <span>INSTAGRAM</span>
+            </a>
+            <a class="social-link" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3v10.2a3.7 3.7 0 1 1-3-3.6V6.4a6.9 6.9 0 1 0 6.2 6.8V8a8.3 8.3 0 0 0 3.8 1.1V5.8A5.1 5.1 0 0 1 17.2 3H14z"/></svg>
+              <span>TIKTOK</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">NAVEGACIÓN</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#catalogo">Nueva colección</a></li>
+            <li><a href="#drops">Drops</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">AYUDA</h4>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-info-link" data-info="contacto">Contacto</a></li>
+            <li><a href="#" class="footer-info-link" data-info="envios">Envíos</a></li>
+            <li><a href="#" class="footer-info-link" data-info="devoluciones">Devoluciones</a></li>
+            <li><a href="#" class="footer-info-link" data-info="guia-tallas">Guía de tallas</a></li>
+            <li><a href="#" class="footer-info-link" data-info="faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">LEGAL</h4>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-info-link" data-info="privacidad">Política de privacidad</a></li>
+            <li><a href="#" class="footer-info-link" data-info="terminos">Términos y condiciones</a></li>
+            <li><a href="#" class="footer-info-link" data-info="cookies">Política de cookies</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 AMAXIS. Todos los derechos reservados.</p>
+        <p class="footer-note">Tienda demo frontend AMAXIS. Los pagos y pedidos reales no se procesan en esta demo.</p>
+        <div class="footer-payments" aria-label="Métodos de pago aceptados">
+          <span class="pay-mark">VISA</span>
+          <span class="pay-mark">MASTERCARD</span>
+          <span class="pay-mark">PAYPAL</span>
+          <span class="pay-mark">APPLE PAY</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón volver arriba -->
+  <button class="back-to-top" id="back-to-top" aria-label="Volver arriba">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Modal de información (políticas / contacto) -->
+  <div class="info-modal" id="info-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="info-modal-box">
+      <div class="info-modal-head">
+        <h3 class="info-modal-title" id="info-modal-title">Información</h3>
+        <button class="icon-btn" id="info-modal-close" aria-label="Cerrar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="info-modal-body" id="info-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Quick view modal -->
+  <div class="info-modal quickview-modal" id="quickview-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="quickview-title">
+    <div class="info-modal-box quickview-box">
+      <div class="info-modal-head">
+        <h3 class="info-modal-title" id="quickview-title">Vista rápida</h3>
+        <button class="icon-btn" id="quickview-close" aria-label="Cerrar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="quickview-body" id="quickview-body">
+        <!-- Contenido generado por JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de notificaciones / toasts -->
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (orden importante) -->
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

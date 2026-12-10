@@ -1,0 +1,108 @@
+﻿/* ============================================
+   KOVA — ANIMATIONS
+   - Reveal on scroll
+   - Microinteracciones
+   - Respeta prefers-reduced-motion
+============================================ */
+
+/* ---------- Reveal base ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger helpers (applied by JS optionally or via CSS nth-child in grids) */
+.product-grid .product-card.reveal:nth-child(2) { transition-delay: 0.06s; }
+.product-grid .product-card.reveal:nth-child(3) { transition-delay: 0.12s; }
+.product-grid .product-card.reveal:nth-child(4) { transition-delay: 0.18s; }
+.product-grid .product-card.reveal:nth-child(5) { transition-delay: 0.06s; }
+.product-grid .product-card.reveal:nth-child(6) { transition-delay: 0.12s; }
+.product-grid .product-card.reveal:nth-child(7) { transition-delay: 0.18s; }
+.product-grid .product-card.reveal:nth-child(8) { transition-delay: 0.24s; }
+
+.hero-content .reveal:nth-child(1) { transition-delay: 0.15s; }
+.hero-content .reveal:nth-child(2) { transition-delay: 0.3s; }
+.hero-content .reveal:nth-child(3) { transition-delay: 0.45s; }
+.hero-content .reveal:nth-child(4) { transition-delay: 0.6s; }
+
+/* ---------- Hero text entrance when loaded ---------- */
+body.loaded .hero .reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Pulse highlight (search jump) ---------- */
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(23,105,255,0.55); }
+  70% { box-shadow: 0 0 0 10px rgba(23,105,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(23,105,255,0); }
+}
+.pulse-highlight .product-media {
+  animation: pulseRing 1s ease 2;
+  outline: 1px solid rgba(23,105,255,0.7);
+  outline-offset: 2px;
+}
+
+/* ---------- Button / card microinteractions ---------- */
+.product-card {
+  transition: transform 0.4s ease;
+}
+.product-card:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Image subtle parallax feel via transition ---------- */
+.category-card .category-content {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.category-card:hover .category-content {
+  transform: translateY(-6px);
+}
+
+/* ---------- Nav link underline already in styles ---------- */
+
+/* ---------- Modal entrance ---------- */
+.info-modal.open .info-modal-box {
+  animation: modalIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Cart panel item ---------- */
+.cart-item {
+  animation: fadeSlide 0.35s ease;
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ---------- Smooth image reveal ---------- */
+.product-img { will-change: transform; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .marquee-track { animation: none !important; }
+  .scroll-line-fill { animation: none !important; display: none; }
+  .product-card:hover { transform: none; }
+  .category-card:hover .category-content { transform: none; }
+}
